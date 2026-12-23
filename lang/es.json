@@ -23,5 +23,9 @@
     "Showing": "Mostrando",
     "to": "a",
     "of": "de",
-    "results": "resultados"
+    "results": "resultados",
+    "Choose file": "Elegir archivo",
+    "Choose files": "Elegir archivos",
+    "No file chosen": "Ningún archivo elegido",
+    "files": "archivos"
 }

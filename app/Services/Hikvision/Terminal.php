@@ -12,7 +12,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
-/** Cliente ISAPI de solo lectura para terminales Hikvision (DS-K1T342). */
+/** Cliente ISAPI para terminales Hikvision (DS-K1T342). Solo lee, salvo las altas de crearPersona y crearTarjeta. */
 class Terminal
 {
     /** @var non-empty-string */
@@ -67,6 +67,39 @@ class Terminal
     public function personas(): Generator
     {
         return $this->buscar('/ISAPI/AccessControl/UserInfo/Search', 'UserInfoSearchCond', 'UserInfoSearch', 'UserInfo');
+    }
+
+    /** @return Generator<int, array<string, mixed>> */
+    public function tarjetas(): Generator
+    {
+        return $this->buscar('/ISAPI/AccessControl/CardInfo/Search', 'CardInfoSearchCond', 'CardInfoSearch', 'CardInfo');
+    }
+
+    /** Alta de una persona con acceso a la puerta 1. No modifica a las que ya existen. */
+    public function crearPersona(string $numero, string $nombre, CarbonInterface $desde): void
+    {
+        $this->enviar('POST', '/ISAPI/AccessControl/UserInfo/Record?format=json', ['UserInfo' => [
+            'employeeNo' => $numero,
+            'name' => $nombre,
+            'userType' => 'normal',
+            'Valid' => [
+                'enable' => true,
+                'beginTime' => $desde->format('Y-m-d').'T00:00:00',
+                'endTime' => '2037-12-31T23:59:59',
+                'timeType' => 'local',
+            ],
+            'doorRight' => '1',
+            'RightPlan' => [['doorNo' => 1, 'planTemplateNo' => '1']],
+        ]]);
+    }
+
+    public function crearTarjeta(string $numero, string $tarjeta): void
+    {
+        $this->enviar('POST', '/ISAPI/AccessControl/CardInfo/Record?format=json', ['CardInfo' => [
+            'employeeNo' => $numero,
+            'cardNo' => $tarjeta,
+            'cardType' => 'normalCard',
+        ]]);
     }
 
     /**
