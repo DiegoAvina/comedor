@@ -5,11 +5,9 @@
     {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
 </title>
 
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-@fonts
+<link rel="icon" href="/brand/isotipo.png" type="image/png">
+<link rel="apple-touch-icon" href="/brand/isotipo.png">
+<meta name="theme-color" content="#2b499e">
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 @fluxAppearance

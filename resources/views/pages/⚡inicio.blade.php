@@ -57,10 +57,15 @@ new #[Title('Inicio')] class extends Component {
 }; ?>
 
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-8" wire:poll.30s>
-    <div>
-        <flux:heading size="xl" level="1">Hoy en los comedores</flux:heading>
-        <flux:text class="mt-1">{{ now(config('comedor.zona'))->locale('es')->isoFormat('dddd D [de] MMMM') }}</flux:text>
-    </div>
+    <header class="relative isolate overflow-hidden rounded-2xl p-6 text-white sm:p-10">
+        <img src="/brand/nave.webp" alt="" class="absolute inset-0 -z-20 size-full object-cover">
+        <div class="absolute inset-0 -z-10 bg-linear-to-r from-estral-ink/95 via-estral-blue-dark/85 to-estral-blue/40"></div>
+
+        <p class="text-xs uppercase tracking-[0.35em] text-white/80">{{ now(config('comedor.zona'))->locale('es')->isoFormat('dddd D [de] MMMM') }}</p>
+        <h1 class="mt-2 text-2xl sm:text-3xl">Hoy en los comedores</h1>
+        <p class="mt-4 font-display text-8xl leading-none tabular-nums sm:text-9xl">{{ number_format($this->comedores->sum('comidas')) }}</p>
+        <p class="mt-3 border-s-4 border-estral-orange ps-3 font-display uppercase tracking-widest">Comidas registradas</p>
+    </header>
 
     @if ($this->equipos->isEmpty())
         <flux:callout icon="signal" heading="Falta conectar el primer terminal">
@@ -79,15 +84,14 @@ new #[Title('Inicio')] class extends Component {
         @endif
     @endforeach
 
-    <dl class="grid gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 sm:grid-cols-3 dark:border-zinc-700 dark:bg-zinc-700">
+    <dl class="grid gap-4 sm:grid-cols-2">
         @foreach ([
-            ['Comidas registradas', $this->comedores->sum('comidas'), ''],
-            ['Intentos rechazados', $this->comedores->sum('rechazos'), $this->comedores->sum('rechazos') ? 'text-red-600 dark:text-red-400' : ''],
-            ['Empleados activos', $this->empleados, ''],
-        ] as [$nombre, $valor, $color])
-            <div class="bg-white p-5 dark:bg-zinc-800">
-                <dt class="text-sm text-zinc-600 dark:text-zinc-300">{{ $nombre }}</dt>
-                <dd class="mt-1 text-3xl font-semibold tabular-nums {{ $color }}">{{ number_format($valor) }}</dd>
+            ['Intentos rechazados', $this->comedores->sum('rechazos'), 'border-estral-orange', $this->comedores->sum('rechazos') ? 'text-estral-orange-dark dark:text-estral-orange' : ''],
+            ['Empleados activos', $this->empleados, 'border-estral-blue', ''],
+        ] as [$nombre, $valor, $borde, $color])
+            <div class="rounded-xl border-s-8 {{ $borde }} bg-white p-6 shadow-sm dark:bg-zinc-800">
+                <dt class="font-display text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-300">{{ $nombre }}</dt>
+                <dd class="mt-2 font-display text-5xl tabular-nums {{ $color }}">{{ number_format($valor) }}</dd>
             </div>
         @endforeach
     </dl>

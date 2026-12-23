@@ -8,30 +8,53 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+    font-family: 'Geom Graphic';
+    src: url('/fonts/geom.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PP Telegraf';
+    src: url('/fonts/telegraf.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'PP Telegraf', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Geom Graphic', 'PP Telegraf', ui-sans-serif, sans-serif;
 
-    --color-zinc-50: #fafafa;
-    --color-zinc-100: #f5f5f5;
-    --color-zinc-200: #e5e5e5;
-    --color-zinc-300: #d4d4d4;
-    --color-zinc-400: #a3a3a3;
-    --color-zinc-500: #737373;
-    --color-zinc-600: #525252;
-    --color-zinc-700: #404040;
-    --color-zinc-800: #262626;
-    --color-zinc-900: #171717;
-    --color-zinc-950: #0a0a0a;
+    /* Marca Estral (estral.com.mx) */
+    --color-estral-blue: #2b499e;
+    --color-estral-blue-dark: #21397f;
+    --color-estral-orange: #f15a22;
+    --color-estral-orange-dark: #d94a16;
+    --color-estral-ink: #0b1020;
+    --color-estral-paper: #f6f5f1;
 
-    --color-accent: var(--color-emerald-700);
-    --color-accent-content: var(--color-emerald-700);
+    --color-zinc-50: #f6f5f1;
+    --color-zinc-100: #eceae4;
+    --color-zinc-200: #e0ded7;
+    --color-zinc-300: #cfd1d6;
+    --color-zinc-400: #a2a7b3;
+    --color-zinc-500: #6f7687;
+    --color-zinc-600: #4a5160;
+    --color-zinc-700: #2c3448;
+    --color-zinc-800: #141b2f;
+    --color-zinc-900: #0f1526;
+    --color-zinc-950: #0b1020;
+
+    --color-accent: var(--color-estral-orange-dark);
+    --color-accent-content: var(--color-estral-blue);
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-emerald-600);
-        --color-accent-content: var(--color-emerald-400);
+        --color-accent: var(--color-estral-orange-dark);
+        --color-accent-content: #8fa6ee;
         --color-accent-foreground: var(--color-white);
     }
 }
@@ -64,3 +87,54 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* ===== Estilo Estral ===== */
+h1, h2 {
+    font-family: var(--font-display) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+
+[data-flux-main] h1 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
+    line-height: 1.05 !important;
+}
+
+[data-flux-main] h1::after {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: 0.3rem;
+    margin-top: 0.6rem;
+    background: var(--color-estral-orange);
+}
+
+[data-flux-button] {
+    font-family: var(--font-display) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+[data-flux-column] {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem !important;
+}
+
+[data-flux-sidebar-item] {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+}
+
+[data-flux-sidebar] [data-flux-sidebar-item][data-current] {
+    background: var(--color-estral-orange-dark) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+}
+
+[data-flux-table] {
+    font-variant-numeric: tabular-nums;
+}

@@ -3,7 +3,7 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="bg-zinc-900 antialiased">
+    <body class="bg-estral-ink antialiased">
         {{ $slot }}
         @fluxScripts
     </body>

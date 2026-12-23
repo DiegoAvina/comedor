@@ -57,7 +57,7 @@ new #[Title('Pantalla del comedor')] #[Layout('layouts::pantalla')] class extend
     $actual = $this->pases->first();
     $reciente = $this->esReciente($actual);
     $rechazo = $reciente && $actual->resultado->esRechazo();
-    $fondo = ! $reciente ? 'bg-zinc-900' : ($rechazo ? 'bg-red-700' : 'bg-green-700');
+    $fondo = ! $reciente ? 'bg-estral-ink' : ($rechazo ? 'bg-red-700' : 'bg-green-700');
 @endphp
 
 <main
@@ -79,20 +79,28 @@ new #[Title('Pantalla del comedor')] #[Layout('layouts::pantalla')] class extend
         },
     }"
     x-on:rechazo.window="sonar(4)"
-    class="flex min-h-screen flex-col gap-8 p-6 text-white sm:p-10 {{ $fondo }}"
+    class="relative isolate flex min-h-screen flex-col gap-8 border-t-8 border-estral-orange p-6 text-white sm:p-10 {{ $fondo }}"
 >
+    @if (! $reciente)
+        <img src="/brand/nave.webp" alt="" class="absolute inset-0 -z-20 size-full object-cover">
+        <div class="absolute inset-0 -z-10 bg-linear-to-t from-estral-ink via-estral-ink/80 to-estral-blue/70"></div>
+    @endif
+
     <header class="flex flex-wrap items-center justify-between gap-4">
-        <h1 class="text-xl font-medium">{{ $comedor->nombre }}</h1>
-        <button type="button" x-show="! audio" x-on:click="activar()" class="rounded-lg bg-white px-5 py-3 font-semibold text-zinc-900">Activar sonido</button>
+        <div class="flex flex-wrap items-center gap-6">
+            <img src="/brand/logo-blanco.png" alt="Estral" class="h-10 w-auto">
+            <h1 class="border-s border-white/40 ps-6 text-xl">{{ $comedor->nombre }}</h1>
+        </div>
+        <button type="button" x-show="! audio" x-on:click="activar()" class="rounded-lg bg-estral-orange-dark px-5 py-3 font-display uppercase tracking-wider text-white">Activar sonido</button>
         <span x-show="audio" x-cloak>Sonido activado</span>
     </header>
 
     <section class="flex flex-1 flex-col items-center justify-center gap-4 text-center" aria-live="assertive">
         @if ($reciente)
-            <p class="text-5xl font-bold text-balance sm:text-8xl">{{ $rechazo ? $actual->resultado->etiqueta() : 'Buen provecho' }}</p>
+            <p class="font-display text-5xl uppercase text-balance sm:text-8xl">{{ $rechazo ? $actual->resultado->etiqueta() : 'Buen provecho' }}</p>
             <p class="text-2xl sm:text-4xl">{{ $actual->empleado->nombre }}</p>
         @else
-            <p class="text-4xl font-semibold sm:text-6xl">Listo para checar</p>
+            <p class="font-display text-5xl uppercase sm:text-8xl">Listo para checar</p>
         @endif
     </section>
 
